@@ -10,7 +10,7 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/run_demo.py, docker/simulate_channel.py, docker/tx_smoke.py
 base_image: python:3.10-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: synthetic (simulated tank recordings built from the repo's chirp templates)
 demo: simulated 7.3 m x 2.7 m tank channel -> PulseAudio virtual mic -> upstream receiver.py recorder()/matched filter/pseudorange at the paper's 18 ground-truth positions; plus transmitter.py smoke test into a virtual 4-ch sink
 run_command: docker build --progress=plain -t osrr/rpl-cmu__underwater-acoustic-pseudoranging:demo . && docker run --rm --cpus=3 --name osrr_uwpr [-e DEMO_TX=1] osrr/rpl-cmu__underwater-acoustic-pseudoranging:demo
@@ -20,7 +20,7 @@ fixes: inject missing `import codecs` into receiver module; route hard-coded PyA
 image_size: 1.0 GB
 build_minutes: 2
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
