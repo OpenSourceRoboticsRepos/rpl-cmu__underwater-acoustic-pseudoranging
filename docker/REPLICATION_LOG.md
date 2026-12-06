@@ -111,7 +111,8 @@ XY RMSE (0.19 m); with the simulated tank multipath the 3D error (0.75 m mean) i
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/rpl-cmu__underwater-acoustic-pseudoranging
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/rpl-cmu__underwater-acoustic-pseudoranging.git
+cd rpl-cmu__underwater-acoustic-pseudoranging
 docker build --progress=plain -t osrr/rpl-cmu__underwater-acoustic-pseudoranging:demo .
 docker run --rm --cpus=3 --name osrr_uwpr osrr/rpl-cmu__underwater-acoustic-pseudoranging:demo
 # options: -e DEMO_TRIALS=2 -e DEMO_SEED=1 -e DEMO_SNR_DB=15 ; -e DEMO_TX=1 adds the transmitter.py smoke test (waits up to 60 s for :00)
